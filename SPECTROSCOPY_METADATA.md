@@ -37,6 +37,9 @@ can be replaced without duplication by the library's `enriched_bytes` function.
   unsaved lead-in/return motion. Cycles are not guessed from leg count.
 * Mean and range of `Topo - dz` when both columns exist; controller Topo at save
   is labelled separately. Exact start-event reference is still unavailable.
+  This dz is the file's spectroscopy dz column, not zControl dz (saved as
+  `GUI.zControl.dz`). Both use the same sign: negative = toward the surface
+  (ZCONTROL_DZ.md).
 
 `NominalPointAcquisitionSum_s` is rows times the header's acquisition-per-point
 value. It excludes overhead and does not correct for unrecorded repetitions or

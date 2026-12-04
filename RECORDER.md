@@ -70,6 +70,8 @@ pending enriched copies are recovered from saved captures in earlier session fol
 4. Inspect notification payloads, GUI changes, Topo timing and file records together.
    Establish feedback-open timing, per-spectrum matrix notifications, filename
    semantics, dz sign/offset composition and the meaning of controller Topo.
+   dz sign is settled: zControl and spectroscopy dz, negative = toward the surface
+   ([ZCONTROL_DZ.md](ZCONTROL_DZ.md)).
 
 **Exact start-event reference height remains unverified.** Matching single-spectrum
 files are enriched automatically into separate copies using SpectSave filenames

@@ -11,18 +11,16 @@ With the z feedback open (zControl "Feedback Off" ticked), the tool
 then compares the settled Topo level of each phase with the step. dz is always put
 back, also after an error or Ctrl+C.
 
-Saved z sweeps show Topo = (frozen feedback value) + spectroscopy dz, one for one.
-If zControl dz feeds the same sum, Topo moves by about the step (ratio about +-1 when
-both are in nm; another magnitude points to a unit difference). If Topo does not move,
-zControl dz is applied where the Topo channel does not see it.
+Result on the instrument (2026-12-04, ZCONTROL_DZ.md): ratio -1, i.e. live Topo =
+held value - zControl dz, both in nm. Re-run it after a change to SXM or the setup.
 
     python -m sxm_anfatec.tools.zcontrol_topo_check --step 0.01            # dry run: reads only
     python -m sxm_anfatec.tools.zcontrol_topo_check --step 0.01 --apply    # moves the tip by the step
 
-THIS MOVES THE TIP with --apply. The step is in the unit the dz field shows. Which sign
-approaches the surface is not known here: use a small step and the sign you would turn
-the mouse to retract. By default |step| may not exceed one mouse tick (zControl "dz per
-Mouse Tick"), a step the operator already makes by hand.
+THIS MOVES THE TIP with --apply. The step is in nm (the dz field's unit). Negative dz
+moves toward the surface: use a small POSITIVE step (away). By default |step| may not
+exceed one mouse tick (zControl "dz per Mouse Tick"), a step the operator already makes
+by hand.
 
 Topo is read over DDE (GetChannel(0)) by default. A DDE advise arriving during the read is
 taken as its answer, so with --source dde the tool refuses while SXM is scanning.

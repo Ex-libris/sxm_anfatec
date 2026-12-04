@@ -76,7 +76,8 @@ measurement.
 ## Status
 
 - `bridge`: used on the instrument by sxm_ncafm_control.
-- `writer`: `dnc.output_gain` confirmed to take effect on the instrument. Other kinds
+- `writer`: `dnc.output_gain` and `z.dz` confirmed to take effect on the instrument
+  (`z.dz`: see [ZCONTROL_DZ.md](ZCONTROL_DZ.md)). Other kinds
   of control are tested only against a stand-in process. Number fields are typed and then
   committed with Enter by default (`commit='change'` types without Enter): many SXM fields
   only apply a value on Enter, while showing it either way. Confirmed on the instrument:
@@ -93,3 +94,9 @@ See [AUTOMATIC_RECORDING.md](AUTOMATIC_RECORDING.md) for setup, recovery and cur
 User controls: [Stop and restart](STOP_AND_RESTART.md), including a complete stop
 that disables automatic relaunch and verifies shutdown.
 [How it works](HOW_IT_WORKS.md) explains capture, file locations, recovery and limitations.
+
+## zControl dz and Topo
+
+[ZCONTROL_DZ.md](ZCONTROL_DZ.md): with the feedback open, live Topo = held value − zControl
+dz (nm; negative dz = toward the surface, also for spectroscopy dz), measured on the
+instrument, and how to track the height in constant-height work.
