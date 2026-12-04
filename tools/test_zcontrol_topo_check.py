@@ -17,7 +17,7 @@ class FakeClock:
 class FakeWriter:
     """zControl with dz; records every write. fail_on: dz value whose write raises."""
 
-    def __init__(self, dz=0.0, feedback_off=True, tick=10.0, fail_on=None):
+    def __init__(self, dz=0.0, feedback_off=True, tick=20.0, fail_on=None):     # tick in pm, as SXM shows it
         self.values = {'z.feedback_off': feedback_off, 'z.dz': dz, 'z.dz_per_tick': tick, 'z.slew_rate': 0.155}
         self.writes, self.fail_on = [], fail_on
 
@@ -63,16 +63,30 @@ class ZcontrolTopoCheckTests(unittest.TestCase):
         self.assertEqual(r['rows'], [])
 
     def test_refuses_with_feedback_closed_step_too_large_or_scanning(self):
-        for writer, kw in [(FakeWriter(feedback_off=False), {}), (FakeWriter(tick=0.005), {}),
+        for writer, kw in [(FakeWriter(feedback_off=False), {}), (FakeWriter(tick=5.0), {}),
                            (FakeWriter(), {'scanning': True}), (FakeWriter(), {'step': 0.0})]:
             with self.subTest(kw=kw), self.assertRaises(CheckRefused):
                 self.go(writer, **kw)
             self.assertEqual(writer.writes, [])
 
     def test_large_step_allowed_when_asked(self):
-        w = FakeWriter(tick=0.005)
+        w = FakeWriter(tick=5.0)
         self.go(w, allow_large_step=True)
         self.assertEqual(w.writes, [0.01, 0.0])
+
+    def test_mouse_tick_is_in_pm(self):
+        # 50 pm per tick (as on the instrument): 0.03 nm passes, 0.06 nm and 1 nm do not. Before this fix the
+        # step (nm) was compared with the tick (pm) directly, which let anything below 50 nm through.
+        for step, ok in ((0.03, True), (0.06, False), (1.0, False)):
+            with self.subTest(step=step):
+                w = FakeWriter(tick=50.0)
+                if ok:
+                    self.go(w, step=step)
+                    self.assertEqual(len(w.writes), 2)
+                else:
+                    with self.assertRaises(CheckRefused):
+                        self.go(w, step=step)
+                    self.assertEqual(w.writes, [])
 
     def test_dz_put_back_when_step_write_fails(self):
         w = FakeWriter(fail_on=0.01)
