@@ -143,9 +143,9 @@ PARAMS: dict[str, tuple[str, str]] = {
     'scan.angle':        ('Scan.Angle', 'scan angle'),
 
     'z.feedback_off':    ('zControl.Feedback Off', '"Feedback Off" tick box'),
-    'z.dz':              ('zControl.dz', 'dz'),
-    'z.dz_per_tick':     ('zControl.dz per Mouse Tick', 'dz per mouse tick'),
-    'z.slew_rate':       ('zControl.Slew Rate', 'slew rate'),
+    'z.dz':              ('zControl.dz', 'dz offset, nm; negative = toward the surface (see ZCONTROL_DZ.md)'),
+    'z.dz_per_tick':     ('zControl.dz per Mouse Tick', 'dz per mouse tick, pm'),
+    'z.slew_rate':       ('zControl.Slew Rate', 'dz slew rate, nm/s'),
 
     'stm.ref':           ('z feedback.Ref', 'STM current setpoint (DDE FeedPara Ref; unit as its label shows)'),
     'stm.ki':            ('z feedback.Ki', 'STM z-feedback integral gain (DDE FeedPara Ki)'),
@@ -224,7 +224,8 @@ TOLERANCE: dict[str, float] = {
 
 # Names whose write was confirmed on the instrument to take effect (not just to show in the GUI).
 VERIFIED: set[str] = {'dnc.output_gain',
-                      'lockin.lia1_value', 'lockin.lia1_phase', 'lockin.lia1_auto'}   # phase0_check 2026-10-09
+                      'lockin.lia1_value', 'lockin.lia1_phase', 'lockin.lia1_auto',   # phase0_check 2026-10-09
+                      'z.dz'}   # zcontrol_topo_check 2026-12-04: Topo moved -step, back on restore (ZCONTROL_DZ.md)
 
 
 def _path_key(path: str) -> str:
