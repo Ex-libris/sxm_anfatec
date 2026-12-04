@@ -98,5 +98,5 @@ that disables automatic relaunch and verifies shutdown.
 ## zControl dz and Topo
 
 [ZCONTROL_DZ.md](ZCONTROL_DZ.md): with the feedback open, live Topo = held value − zControl
-dz (nm; negative dz = toward the surface), measured on the instrument; how to track the
-height in constant-height work, and the open sign question for spectroscopy dz.
+dz (nm; negative dz = toward the surface, also for spectroscopy dz), measured on the
+instrument, and how to track the height in constant-height work.

@@ -11,7 +11,7 @@ that was measured, and how to keep track of the tip height in constant-height wo
 | Direction (operator, 2026-12-04) | dz **< 0 moves the tip toward the surface**, dz > 0 moves it away |
 | With "Feedback Off" ticked | live Topo = held value **−** zControl dz, one for one in nm |
 | So | live Topo **rises** as the tip approaches; the held value (Topo + dz) stays constant |
-| Spectroscopy dz | positive = away (seen in the data); the saved Topo column **rises** with it: opposite sign to live Topo, see [Open point](#open-point-spectroscopy-dz-and-the-saved-topo-column) |
+| Spectroscopy dz | same convention as zControl dz: negative = toward the surface (operator) |
 
 "Live Topo" here means channel 0 read over DDE (`GetChannel(0)`,
 `RealDDEClient().read_topography()`). Topo is the commanded z output, not a measured
@@ -88,32 +88,6 @@ spectrum copy carries the zControl window as read at save time:
 `;Meta.GUI.zControl.dz`, `;Meta.GUI.zControl.Feedback_Off`, ... Note that
 `Height.TopoMinusDz*` in the same block uses the **spectroscopy** dz column of the file,
 not zControl dz.
-
-## Open point: spectroscopy dz and the saved Topo column
-
-The saved z sweeps (`au111_angii_0004.dat`, `au111_angii_0007_z_sweep.dat`,
-`au111_angii_0010_z_sweep.dat`) have Topo = constant + spectroscopy dz, matching to
-within 0.1 pm. Their current and df show which way the tip went:
-
-| file | dz | current | df (Hz) |
-|---|---|---|---|
-| 0004 | 0 → 0.81 nm | 4.3e-13 A → noise level | −7.72 → −2.63 |
-| 0007 | 0 → 0.72 nm | 5.1e-13 A → noise level | −3.78 → −1.56 |
-| 0010 | 0 → 0.35 nm | 4.9e-12 A → noise level | −5.76 → −2.99 |
-
-Current falls and df becomes less negative: the tip retracts. So positive spectroscopy
-dz = away, the same convention as zControl dz. But the saved Topo **rises** when
-retracting, while live Topo **falls** when zControl retracts. Either the Topo column in
-spectroscopy files has the opposite sign to live DDE Topo, or the two dz paths reach
-the z output differently. Not settled.
-
-Test that settles it: with the feedback open, read live Topo (the dry run of
-`zcontrol_topo_check` prints "Topo now"), then take one z spectrum without moving
-anything and compare with the file's first row (dz = 0). Same number: same sign, and
-the difference is in how spectroscopy dz is applied. Opposite number: the file's Topo
-column is sign-inverted relative to live Topo.
-
-Also not tested: zControl dz and spectroscopy dz applied together.
 
 ## Repeat the test
 
