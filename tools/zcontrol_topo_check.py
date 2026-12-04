@@ -80,11 +80,12 @@ def check_preconditions(state: dict, step: float, allow_large_step: bool, scanni
                            '(stop the scan, or use --source driver)')
     if not allow_large_step:
         try:
-            tick = abs(_number(state['dz_per_tick'], 'dz per Mouse Tick'))
+            # the zControl window shows dz in nm but dz per Mouse Tick in pm (ZCONTROL_DZ.md): compare in nm
+            tick = abs(_number(state['dz_per_tick'], 'dz per Mouse Tick')) / 1000.0
         except CheckRefused as exc:
             raise CheckRefused(f'{exc}; cannot bound the step (pass --allow-large-step to skip this check)') from None
         if abs(step) > tick:
-            raise CheckRefused(f'|step| = {abs(step):g} is larger than one mouse tick ({tick:g}); '
+            raise CheckRefused(f'|step| = {abs(step):g} nm is larger than one mouse tick ({tick:g} nm); '
                                'pass --allow-large-step if you mean it')
 
 
@@ -140,7 +141,7 @@ def run(writer, read_topo: Callable[[], float], step: float, *, apply: bool, bas
     check_preconditions(state, step, allow_large_step, scanning)
     dz0 = state['dz']
     target = _clean(dz0 + step)
-    log(f'zControl: Feedback Off={state["feedback_off"]}  dz={dz0:g}  dz per Mouse Tick={state["dz_per_tick"]}  '
+    log(f'zControl: Feedback Off={state["feedback_off"]}  dz={dz0:g}  dz per Mouse Tick={state["dz_per_tick"]} pm  '
         f'Slew Rate={state["slew_rate"]}')
     log(f'Topo now: {float(read_topo()):.6g}')
     result = {'state': state, 'target': target, 'rows': [], 'restored': None, 'analysis': None}
